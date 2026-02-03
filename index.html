@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Masterclass: Box Model & Flexbox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>CSS <span class="gradient-text">Masterclass</span></h1>
+            <p>Visualizing the building blocks of the web.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- SECTION 1: BOX MODEL -->
+        <section id="box-model">
+            <div class="section-header">
+                <h2>01. The Box Model</h2>
+                <p>Every element on a page is a rectangular box. Hover over the box below to explode its layers.</p>
+            </div>
+
+            <div class="box-model-demo">
+                <div class="margin-layer tooltipped" data-tooltip="Margin: Space outside the border">
+                    <span class="label">Margin</span>
+                    <div class="border-layer tooltipped" data-tooltip="Border: The edge of the box">
+                        <span class="label">Border</span>
+                        <div class="padding-layer tooltipped" data-tooltip="Padding: Space around content">
+                            <span class="label">Padding</span>
+                            <div class="content-layer tooltipped" data-tooltip="Content: The actual content (text/img)">
+                                <span class="label">Content</span>
+                                <div class="inner-content">
+                                    <h3>Hello World</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item"><span class="dot margin-dot"></span> Margin</div>
+                <div class="legend-item"><span class="dot border-dot"></span> Border</div>
+                <div class="legend-item"><span class="dot padding-dot"></span> Padding</div>
+                <div class="legend-item"><span class="dot content-dot"></span> Content</div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: FLEXBOX -->
+        <section id="flexbox">
+            <div class="section-header">
+                <h2>02. Flexbox Layouts</h2>
+                <p>A one-dimensional layout method for laying out items in rows or columns.</p>
+            </div>
+
+            <div class="flex-grid">
+                <!-- Card 1: Center -->
+                <div class="flex-card">
+                    <div class="card-header">
+                        <h3>Perfect Center</h3>
+                        <code>justify-content: center; align-items: center;</code>
+                    </div>
+                    <div class="flex-playground center-example">
+                        <div class="flex-item">1</div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Space Between -->
+                <div class="flex-card">
+                    <div class="card-header">
+                        <h3>Space Between</h3>
+                        <code>justify-content: space-between;</code>
+                    </div>
+                    <div class="flex-playground between-example">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Column Direction -->
+                <div class="flex-card">
+                    <div class="card-header">
+                        <h3>Column Direction</h3>
+                        <code>flex-direction: column;</code>
+                    </div>
+                    <div class="flex-playground column-example">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Wrap -->
+                 <div class="flex-card">
+                    <div class="card-header">
+                        <h3>Flex Wrap</h3>
+                        <code>flex-wrap: wrap;</code>
+                    </div>
+                    <div class="flex-playground wrap-example">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                        <div class="flex-item">4</div>
+                        <div class="flex-item">5</div>
+                        <div class="flex-item">6</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Built with ❤️ using HTML & CSS</p>
+    </footer>
+
+</body>
+</html>

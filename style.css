@@ -1,0 +1,294 @@
+/* RESET & BASE */
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    --color-margin: #f97316; /* Orange */
+    --color-border: #eab308; /* Yellow */
+    --color-padding: #ec4899; /* Pink */
+    --color-content: #06b6d4; /* Cyan */
+    
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* HEADER */
+header {
+    padding: 4rem 0 2rem;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #60a5fa, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
+
+/* SECTIONS */
+section {
+    margin: 4rem 0 6rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* BOX MODEL DEMO */
+.box-model-demo {
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    padding: 2rem;
+}
+
+.margin-layer {
+    background-color: rgba(249, 115, 22, 0.2);
+    border: 2px dashed var(--color-margin);
+    padding: 40px;
+    border-radius: 16px;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.border-layer {
+    background-color: rgba(234, 179, 8, 0.2);
+    border: 8px solid var(--color-border);
+    padding: 32px; /* This padding creates the space for the padding layer visual */
+    border-radius: 12px;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.padding-layer {
+    background-color: rgba(236, 72, 153, 0.2);
+    /* No border here, just background to represent space */
+    padding: 40px; /* Actual padding space */
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content-layer {
+    background-color: var(--color-content);
+    color: #fff;
+    width: 200px;
+    height: 120px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* 3D Hover Effect */
+.box-model-demo:hover .margin-layer {
+    transform: rotateX(20deg) rotateY(0deg) translateZ(0);
+}
+.box-model-demo:hover .border-layer {
+    transform: translateZ(40px);
+}
+.box-model-demo:hover .padding-layer {
+    transform: translateZ(40px);
+}
+.box-model-demo:hover .content-layer {
+    transform: translateZ(40px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* Labels */
+.label {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.margin-layer > .label { color: var(--color-margin); }
+.border-layer > .label { color: var(--color-border); margin-top: -5px; } /* Adjust for border width */
+.padding-layer > .label { color: var(--color-padding); }
+.content-layer > .label { color: white; opacity: 0.9; }
+
+.inner-content h3 {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.margin-dot { background-color: var(--color-margin); }
+.border-dot { background-color: var(--color-border); }
+.padding-dot { background-color: var(--color-padding); }
+.content-dot { background-color: var(--color-content); }
+
+
+/* FLEXBOX GRID */
+.flex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.flex-card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s ease;
+}
+
+.flex-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.1);
+}
+
+.card-header {
+    margin-bottom: 1.5rem;
+}
+
+.card-header h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-header code {
+    display: block;
+    background-color: rgba(0,0,0,0.3);
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: #60a5fa;
+}
+
+.flex-playground {
+    background-color: #0f172a;
+    height: 200px;
+    border-radius: 8px;
+    display: flex;
+    padding: 1rem;
+    border: 1px dashed #334155;
+    position: relative;
+    overflow: hidden;
+}
+
+.flex-item {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* FLEX EXAMPLES */
+
+/* Center */
+.center-example {
+    justify-content: center;
+    align-items: center;
+}
+
+/* Space Between */
+.between-example {
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Column */
+.column-example {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+/* Wrap */
+.wrap-example {
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: flex-start;
+}
+
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
